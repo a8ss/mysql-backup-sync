@@ -22,7 +22,10 @@ Copyright 2016 The Go Authors. All rights reserved.
 
 ## Go 和 Go 扩展包
 
-Go 运行时、标准库及随附的 golang.org/x 扩展包，以及 `golang.org/x/sys` v0.51.0 和 `golang.org/x/term` v0.49.0 采用下列许可证。
+- `golang.org/x/sys` v0.51.0
+- `golang.org/x/term` v0.49.0
+
+上述模块以及 Go 运行时、标准库及随附的 golang.org/x 扩展包采用下列许可证。
 
 ```text
 Copyright 2009 The Go Authors.
@@ -54,7 +57,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## go.yaml.in/yaml/v3 v3.0.6
+## Go YAML
+
+- `go.yaml.in/yaml/v3` v3.0.6
 
 ### LICENSE
 

@@ -120,6 +120,8 @@ go build .
 
 ## 基础检查
 
+推送、PR 和候选构建会先运行 `python3 -B scripts/check_notices.py`，核对 [第三方软件声明](THIRD_PARTY_NOTICES.md) 与 `go.mod` 的模块及版本。此检查只需要 Go 和 Python 标准库，不下载依赖。升级后见[更新 Go 依赖](CONTRIBUTING.md#更新-go-依赖)。
+
 在项目根目录运行 `bash scripts/check.sh`，与 Linux 和 macOS 的 CI 共用入口。脚本检查 `gofmt -l .`、`go vet ./...`、`go test -count=1 -cover -v ./...` 和 `go build -o /dev/null ./...`。测试日志分别显示执行与跳过的用例及语句覆盖率。基础检查关闭集成测试开关，无需 Docker 或真实凭据。
 
 脚本检查与 Docker 演练统一使用 Python 3.11，先在虚拟环境安装 `python3 -m pip install 'PyYAML>=6,<7'`。运行 `python3 -B scripts/check_acceptance.py` 自动发现 `scripts/test_*.py`，核对必跑名称并拒绝跳过。离线测试可按输出中的测试名称用 unittest 单独复现。PR、推送及候选工作流共用基础检查。

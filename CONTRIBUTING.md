@@ -15,6 +15,7 @@
 ```sh
 git switch -c fix/replay-position
 go build .
+python3 -B scripts/check_notices.py
 python3 -m pip install 'PyYAML>=6,<7'
 bash scripts/check.sh
 python3 -B scripts/check_acceptance.py
@@ -28,6 +29,12 @@ python3 -B scripts/check_acceptance.py
 python3 -B scripts/integration.py logical
 python3 -B scripts/integration.py physical
 ```
+
+## 更新 Go 依赖
+
+修改 `go.mod` 或处理 Dependabot PR 时，按最终的 `require` 清单（含 `// indirect`）同步[第三方软件声明](THIRD_PARTY_NOTICES.md)。在对应许可证小节中，每个模块单独一行，放在许可证代码块之外。格式示例为 ``- `example.org/module` v1.2.3``。
+
+运行 `python3 -B scripts/check_notices.py` 可离线列出缺少、多余、重复或版本不符的声明。请在同一 PR 中修正，并人工核对上游版权、许可证和 NOTICE 是否有变化。若 Dependabot 因其他 PR 合并而重算版本，请再次核对。
 
 ## 提交 PR
 

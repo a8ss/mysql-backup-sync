@@ -10,6 +10,7 @@ if [[ -n "$(git status --porcelain)" ]]; then
   echo "需要干净的候选提交，避免构建内容与记录不符" >&2
   exit 1
 fi
+python3 -B scripts/check_notices.py
 goreleaser check
 if [[ "${1:-}" == --tag ]]; then
   git describe --exact-match --tags HEAD
