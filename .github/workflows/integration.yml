@@ -1,0 +1,38 @@
+name: Docker integration
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [logical, physical]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install 'PyYAML>=6,<7'
+      - name: Prepare MySQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mysql-client-8.0
+          if ! command -v mysqlbinlog >/dev/null; then
+            sudo apt-get install -y --no-install-recommends mysql-server-core-8.0
+          fi
+          docker pull mysql:8.0
+      - name: Prepare XtraBackup
+        if: matrix.suite == 'physical'
+        run: docker pull percona/percona-xtrabackup:8.0
+      - run: python3 -B scripts/integration.py ${{ matrix.suite }}

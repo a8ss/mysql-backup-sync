@@ -1,0 +1,23 @@
+name: 功能建议
+description: 描述需要解决的问题以及如何验证改进
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此处内容公开。疑似安全漏洞请按 SECURITY.md 通过 GitHub Private Vulnerability Reporting 私密报告。
+        请移除凭据、签名链接、实例标识、个人数据、SQL 和原始备份。仅使用虚构示例，不要上传工作目录。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 说明当前操作、遇到的限制和希望改善的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 用具体输入、操作和可观察结果说明怎样算完成。必要时描述兼容性和失败行为。
+    validations:
+      required: true

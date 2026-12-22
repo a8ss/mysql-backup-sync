@@ -1,0 +1,23 @@
+# 请先复制到仓库外，将实例信息、账户和绝对路径替换为实际值。
+version: 1
+source:
+  provider: tencent-cdb
+  region: ap-guangzhou
+  instance_id: cdb-example
+  credentials_file: /home/sync/.config/mysql-backup-sync/tencent-cloud.yaml
+target:
+  host: 127.0.0.1
+  port: 3307
+  user: backup_sync
+  mysql_defaults_file: /home/sync/.config/mysql-backup-sync/mysql.cnf
+work_dir: /home/sync/.local/share/mysql-backup-sync
+
+# 默认逻辑恢复。仅在 Linux 物理恢复时启用，目标需停机且数据目录为空。
+# restore:
+#   datadir: /srv/mysql-mirror
+
+# 默认关闭 Bark。启用时将设备密钥放入独立的 0600 文件。
+# notifications:
+#   bark:
+#     server_url: https://bark.example.invalid
+#     device_key_file: /home/sync/.config/mysql-backup-sync/bark-device-key

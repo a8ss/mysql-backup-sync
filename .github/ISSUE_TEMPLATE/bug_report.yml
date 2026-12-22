@@ -1,0 +1,65 @@
+name: 缺陷报告
+description: 报告可复现的非安全问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此处内容公开。疑似安全漏洞请按 SECURITY.md 通过 GitHub Private Vulnerability Reporting 私密报告。
+        请移除凭据、签名链接、实例标识、个人数据、SQL 和原始备份。仅使用虚构示例，不要上传工作目录。
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本
+      description: 填写 mysql-backup-sync --version 输出，旧版本可填版本号或提交。
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统和架构
+      placeholder: Linux arm64
+    validations:
+      required: true
+  - type: dropdown
+    id: restore
+    attributes:
+      label: 恢复方式
+      options:
+        - 逻辑恢复
+        - 物理恢复
+        - 接管已有镜像
+        - 不适用或未知
+    validations:
+      required: true
+  - type: dropdown
+    id: position
+    attributes:
+      label: 位点类型
+      options:
+        - 文件名和偏移量
+        - GTID
+        - 两者均有
+        - 不适用或未知
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 脱敏复现步骤
+      description: 写明命令、触发条件和复现频率。请将配置和路径替换为虚构示例。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 仅摘录必要的脱敏错误信息和退出码。
+    validations:
+      required: true

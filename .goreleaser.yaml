@@ -1,0 +1,27 @@
+version: 2
+project_name: mysql-backup-sync
+builds:
+  - main: .
+    binary: mysql-backup-sync
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X main.buildVersion={{ .Version }} -X main.buildCommit={{ .FullCommit }} -X main.buildDate={{ .Date }}
+    flags: [-trimpath, -mod=readonly]
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - CHANGELOG.md
+      - LICENSE
+      - THIRD_PARTY_NOTICES.md
+checksum:
+  name_template: SHA256SUMS
+snapshot:
+  version_template: "{{ .Version }}-snapshot-{{ .ShortCommit }}"
+changelog:
+  disable: true
+release:
+  disable: true

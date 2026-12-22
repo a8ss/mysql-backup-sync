@@ -1,0 +1,69 @@
+name: Release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 已核对真实 CDB 验收和发布说明，批准发布选定标签
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  integration:
+    uses: ./.github/workflows/integration.yml
+  candidate:
+    needs: [checks, integration]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install pinned GoReleaser
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Linux_x86_64.tar.gz -o goreleaser.tar.gz
+          echo "73322553fcadde34cb79b8f889d97f08065d9eb33d54aa99a14500fd3c3def02  goreleaser.tar.gz" | sha256sum -c -
+          tar -xzf goreleaser.tar.gz goreleaser
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build and verify
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            bash scripts/candidate.sh --tag
+          else
+            bash scripts/candidate.sh
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/build-info.txt
+  publish:
+    needs: [checks, integration, candidate]
+    if: success() && github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    environment: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: candidate-${{ github.sha }}
+          path: dist
+      - name: Publish approved tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          grep -Fx "commit $GITHUB_SHA" build-info.txt
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.tar.gz SHA256SUMS build-info.txt

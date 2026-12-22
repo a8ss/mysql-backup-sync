@@ -1,0 +1,34 @@
+/mysql-backup-sync
+/dist/
+__pycache__/
+/bin/
+/*.test
+/coverage.out
+
+# 本地配置和运行目录
+/.scratch/
+/.local/
+/work/
+config.yaml
+tencent-cloud.yaml
+mysql.cnf
+bark-device-key
+state.json
+run.lock
+.write-*
+downloads/
+logs/
+restore-*/
+*.part
+*.sql
+*.sql.gz
+*.xb
+*.xbstream
+mysql-bin.[0-9]*
+mysqlbin.[0-9]*
+binlog.[0-9]*
+cdb*_binlog_*
+
+# 只提交经核对的示例和合成夹具
+!/examples/config.yaml
+!/testdata/**/*
