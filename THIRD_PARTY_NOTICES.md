@@ -5,8 +5,8 @@ Apache License 2.0 全文见随包的 [LICENSE](LICENSE)。由用户另行安装
 
 ## Tencent Cloud SDK for Go
 
-- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb` v1.3.225
-- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common` v1.3.225
+- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb` v1.3.234
+- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common` v1.3.235
 
 Apache License 2.0
 
@@ -22,7 +22,7 @@ Copyright 2016 The Go Authors. All rights reserved.
 
 ## Go 和 Go 扩展包
 
-Go 运行时、标准库及随附的 golang.org/x 扩展包，以及 `golang.org/x/sys` v0.50.0 和 `golang.org/x/term` v0.48.0 采用下列许可证。
+Go 运行时、标准库及随附的 golang.org/x 扩展包，以及 `golang.org/x/sys` v0.51.0 和 `golang.org/x/term` v0.49.0 采用下列许可证。
 
 ```text
 Copyright 2009 The Go Authors.
