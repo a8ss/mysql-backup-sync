@@ -1,0 +1,33 @@
+name: Sync Dependabot Go notices
+on:
+  workflow_run:
+    workflows: ["Go checks"]
+    types: [requested]
+    branches: ['dependabot/go_modules/**']
+permissions: {}
+jobs:
+  sync:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      # workflow_run uses the default branch. Never execute the PR with this token.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Sync notices and request checks on the new commit
+        run: python3 -B scripts/sync_dependabot_notices.py
+        env:
+          GH_TOKEN: ${{ github.token }}

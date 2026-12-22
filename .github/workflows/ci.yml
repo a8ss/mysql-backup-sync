@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_call:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 自动同步声明时指定的提交 SHA
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -14,6 +20,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
+      - name: Verify requested commit
+        if: github.event_name == 'workflow_dispatch' && inputs.expected_sha != '' && inputs.expected_sha != github.sha
+        run: |
+          echo "::error::分支已更新，本次运行与请求的提交不一致"
+          exit 1
       - uses: actions/checkout@v7
         with:
           persist-credentials: false

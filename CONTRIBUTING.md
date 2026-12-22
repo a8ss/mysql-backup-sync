@@ -34,7 +34,17 @@ python3 -B scripts/integration.py physical
 
 修改 `go.mod` 或处理 Dependabot PR 时，按最终的 `require` 清单（含 `// indirect`）同步[第三方软件声明](THIRD_PARTY_NOTICES.md)。在对应许可证小节中，每个模块单独一行，放在许可证代码块之外。格式示例为 ``- `example.org/module` v1.2.3``。
 
-运行 `python3 -B scripts/check_notices.py` 可离线列出缺少、多余、重复或版本不符的声明。请在同一 PR 中修正，并人工核对上游版权、许可证和 NOTICE 是否有变化。若 Dependabot 因其他 PR 合并而重算版本，请再次核对。
+本仓库中，Dependabot 向 `main` 提交 Go 升级 PR 或重算版本后，[同步工作流](.github/workflows/dependabot-notices.yml)会在收到 PR 的 Go checks 请求时检查该分支。它从默认分支运行脚本，只读取 PR 指定提交的清单和声明。已有模块的版本变化会直接提交到原 PR，再为新提交触发 Go checks 和 Docker integration。声明一致时不提交、不重跑。合并前请核对最新提交的两套检查，并人工复核上游版权、许可证和 NOTICE 是否变化。
+
+手动升级时也可离线执行以下命令。新增、删除模块、使用 `replace` 或声明格式异常时，自动更新会停止，请人工核对后在同一 PR 中修正。
+
+```sh
+python3 -B scripts/check_notices.py --write
+git diff -- THIRD_PARTY_NOTICES.md
+python3 -B scripts/check_notices.py
+```
+
+若同步提交已写入但触发检查失败，在 Actions 中为缺失的工作流选择 **Run workflow**，指定原 PR 分支和同步提交的完整 SHA。若分支已更新，先核对最新提交及其检查结果。
 
 ## 提交 PR
 

@@ -26,8 +26,9 @@ class NoticeCheck(unittest.TestCase):
         self.rows = "- `example.org/sdk/v2` v2.1.0\n- `example.org/common` v1.0.1\n"
         self.notices.write_text(self.rows)
 
-    def check(self, success, *messages):
-        run = subprocess.run([sys.executable, "-B", self.script], cwd=self.root.parent,
+    def check(self, success, *messages, write=False):
+        args = ["--write"] if write else []
+        run = subprocess.run([sys.executable, "-B", self.script, *args], cwd=self.root.parent,
                              env=dict(os.environ, GOPROXY="off", GOWORK="off"),
                              capture_output=True, text=True)
         self.assertEqual(run.returncode == 0, success, run.stdout + run.stderr)
@@ -41,6 +42,29 @@ class NoticeCheck(unittest.TestCase):
         self.assertEqual(self.notices.read_text(), self.rows)
         self.notices.write_text(self.rows.replace("v2.1.0", "v2.1.10"))
         self.check(True)
+
+    def test_write_only_versions_and_preserve_license_bytes(self):
+        license_block = "```text\n" + self.rows + "```\n"
+        original = ("  " + self.rows.rstrip() + "  \n" + license_block).replace("\n", "\r\n")
+        self.notices.write_bytes(original.encode())
+        self.mod.write_text(self.mod.read_text().replace("v2.1.0", "v2.2.0").replace("v1.0.1", "v1.1.0"))
+        expected = original.replace("v2.1.0", "v2.2.0", 1).replace("v1.0.1", "v1.1.0", 1)
+        self.check(True, write=True)
+        self.check(True)
+        self.check(True, write=True)
+        self.assertEqual(self.notices.read_bytes(), expected.encode())
+
+    def test_write_refuses_partial_updates(self):
+        self.mod.write_text(self.mod.read_text().replace("v2.1.0", "v2.2.0"))
+        for extra in ("- `example.org/old` v1.0.0\n", self.rows, "- invalid\n", "```\n"):
+            self.notices.write_text(self.rows + extra)
+            self.check(False, write=True)
+            self.assertEqual(self.notices.read_text(), self.rows + extra)
+        self.notices.write_text(self.rows)
+        with self.mod.open("a") as f:
+            f.write("replace example.org/common => ./local\n")
+        self.check(False, "replace", write=True)
+        self.assertEqual(self.notices.read_text(), self.rows)
 
     def test_missing_and_obsolete(self):
         self.notices.write_text(self.rows.replace("example.org/common", "example.org/old")
