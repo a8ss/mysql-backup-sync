@@ -1,7 +1,8 @@
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb v1.3.234 h1:YCDh7Nl0DgovDWevr3A1Dth8vRp1pt6vV/7aflVpUSo=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb v1.3.234/go.mod h1:g+zy1AzREp2mYRRGnInEfylFvaOVtWNJOXc2vLh5xX8=
-github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.234 h1:FB+N8/q/snRNUxAAS0DQhTg1UnihHePI9SitAqNT7mQ=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.234/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235 h1:GFo6ExqKgVYDBy9POql0GoBWf4v+cL2Pk+mLawlGpbY=
+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
