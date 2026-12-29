@@ -6,7 +6,7 @@ Apache License 2.0 全文见随包的 [LICENSE](LICENSE)。由用户另行安装
 ## Tencent Cloud SDK for Go
 
 - `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb` v1.3.234
-- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common` v1.3.235
+- `github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common` v1.3.240
 
 Apache License 2.0
 
